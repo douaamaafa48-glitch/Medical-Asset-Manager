@@ -1,0 +1,184 @@
+CONTEXTE GLOBAL
+
+Create a high-quality cross-platform mobile application called "ChifaNova", a pharmacy management system designed for real-world use in clinics and pharmacies.
+
+The app must be built using Flutter (Dart) and follow clean architecture principles (MVVM or MVC).
+
+The design must reflect a modern medical SaaS product, similar to professional healthcare apps.
+
+🎨 BRANDING & DESIGN SYSTEM
+
+Use the provided logo "ChifaNova" as the main branding asset.
+
+🎯 Visual Identity:
+Primary color: Dark teal (from logo)
+Secondary color: Light teal
+Background: White / very light grey
+Accent: Soft blue-green
+🧩 UI Style:
+Minimalist
+Clean spacing
+Rounded corners (12–20px)
+Soft shadows (low elevation)
+Glassmorphism or subtle gradients (optional)
+🔤 Typography:
+Title: Bold, modern
+Body: Clean readable font (Roboto / Inter)
+🖼 Logo Usage:
+Splash screen center
+Login page top
+Dashboard header small version
+📱 APP STRUCTURE
+1️⃣ SPLASH SCREEN
+Full screen
+Centered logo
+Fade-in animation
+Duration: 2–3 seconds
+Auto redirect:
+If logged in → Dashboard
+Else → Login
+2️⃣ AUTHENTICATION MODULE
+🔐 LOGIN PAGE
+
+UI:
+
+Logo on top
+Title: “Bienvenue / Welcome”
+Subtitle: “Gestion de pharmacie intelligente”
+
+Fields:
+
+Email / Username
+Password (with show/hide toggle)
+
+Buttons:
+
+Login (primary button)
+Forgot Password (text button)
+Register (secondary)
+
+UX:
+
+Input validation
+Error messages
+Loading spinner on submit
+📝 REGISTER PAGE
+
+Fields:
+
+Pharmacy Name
+Owner Name
+Email
+Phone
+Password
+Confirm Password
+
+Button:
+
+Create Account
+🏠 DASHBOARD (HOME)
+
+After login:
+
+📊 Top Section:
+Greeting: “Bonjour, [Name]”
+Pharmacy name
+📦 Stats Cards (Grid):
+💊 Total Medicines
+⚠️ Low Stock
+💰 Daily Revenue
+📄 Invoices Today
+⚡ Quick Actions:
+➕ Add Medicine
+🧾 Create Invoice
+📋 Stock
+🏥 CASNOS Invoice
+💊 MEDICINE MANAGEMENT
+Features:
+Add / Edit / Delete
+Search bar
+Filters
+Fields:
+Name
+Barcode
+Price
+Quantity
+Expiration Date
+Supplier
+Alerts:
+Low stock
+Expired medicines
+🧾 INVOICE SYSTEM
+🧾 Normal Invoice:
+Add multiple medicines
+Quantity selector
+Auto total calculation
+Save / Print
+🏥 CASNOS INVOICE (IMPORTANT)
+
+Special Algerian healthcare format:
+
+Fields:
+
+Patient Name
+N° Sécurité Sociale
+Doctor Name
+Prescriptions list
+
+Features:
+
+Export PDF
+Structured layout (official style)
+📦 STOCK MANAGEMENT
+List of all medicines
+Filters:
+Low stock
+Expired
+Search (real-time)
+Sorting options
+🔔 NOTIFICATIONS SYSTEM
+Low stock alert
+Expiry alert
+Daily summary (optional)
+⚙️ SETTINGS
+Language switch:
+🇫🇷 Français
+🇩🇿 عربي
+Profile settings
+Logout
+🧠 TECHNICAL ARCHITECTURE
+📁 Folder Structure:
+/lib
+ ├── models
+ ├── views
+ ├── controllers
+ ├── services
+ ├── widgets
+ ├── utils
+🔌 Backend:
+Use API placeholders
+Ready for Firebase / REST API
+🔄 State Management:
+Provider or Riverpod
+🎯 UX DETAILS (IMPORTANT)
+Smooth transitions
+Loading states everywhere
+Empty states (no data UI)
+Error handling UI
+🔥 ADVANCED FEATURES (OPTIONAL)
+Dark mode
+Barcode scanner
+Offline mode
+Cloud sync
+🧪 TEST DATA
+Add dummy medicines
+Fake invoices
+Simulated user account
+📌 FINAL GOAL
+
+Generate:
+
+Clean UI screens
+Navigable app
+Modular code
+Ready to scale
