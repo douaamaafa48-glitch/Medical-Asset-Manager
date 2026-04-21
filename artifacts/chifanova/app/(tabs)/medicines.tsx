@@ -11,6 +11,7 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import SectionHero from "@/components/SectionHero";
 import { Badge, Button, Card, EmptyState } from "@/components/UI";
 import { useData, daysUntil, type Medicine } from "@/contexts/DataContext";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -46,105 +47,114 @@ export default function MedicinesScreen() {
     return list;
   }, [medicines, query, filter, sort]);
 
-  return (
-    <View style={[styles.root, { backgroundColor: colors.background }]}>
-      <View style={[styles.headerWrap, { paddingTop: insets.top + 12 }]}>
-        <View
-          style={{
-            flexDirection: isRTL ? "row-reverse" : "row",
-            justifyContent: "space-between",
-            alignItems: "center",
-            paddingHorizontal: 20,
-            marginBottom: 12,
-          }}
-        >
-          <Text style={[styles.title, { color: colors.foreground }]}>
-            {t("medicines")}
-          </Text>
-          <Button
-            label={t("addMedicine")}
-            icon="plus"
-            onPress={() => router.push("/medicine/new")}
-            style={{ paddingVertical: 10, paddingHorizontal: 14, minHeight: 0 }}
-          />
-        </View>
-
-        <View style={{ paddingHorizontal: 20, gap: 12 }}>
-          <View
-            style={[
-              styles.search,
-              {
-                backgroundColor: colors.card,
-                borderColor: colors.border,
-                borderRadius: colors.radius,
-              },
-            ]}
-          >
-            <Feather name="search" size={18} color={colors.mutedForeground} />
-            <TextInput
-              value={query}
-              onChangeText={setQuery}
-              placeholder={t("search")}
-              placeholderTextColor={colors.mutedForeground}
-              style={{
-                flex: 1,
-                color: colors.foreground,
-                fontFamily: "Inter_400Regular",
-                fontSize: 15,
-                padding: 0,
-              }}
-            />
-            {query ? (
-              <Pressable onPress={() => setQuery("")}>
-                <Feather name="x" size={18} color={colors.mutedForeground} />
-              </Pressable>
-            ) : null}
-          </View>
-
-          <View style={{ flexDirection: "row", gap: 8 }}>
-            <Chip
-              active={filter === "all"}
-              label={t("all")}
-              onPress={() => setFilter("all")}
-            />
-            <Chip
-              active={filter === "low"}
-              label={t("lowStock")}
-              onPress={() => setFilter("low")}
-            />
-            <Chip
-              active={filter === "expired"}
-              label={t("expired")}
-              onPress={() => setFilter("expired")}
-            />
-          </View>
-
-          <View style={{ flexDirection: "row", gap: 8 }}>
-            <SortChip
-              active={sort === "name"}
-              label={t("nameAsc")}
-              onPress={() => setSort("name")}
-            />
-            <SortChip
-              active={sort === "qty"}
-              label={t("quantityAsc")}
-              onPress={() => setSort("qty")}
-            />
-            <SortChip
-              active={sort === "exp"}
-              label={t("expiryAsc")}
-              onPress={() => setSort("exp")}
-            />
-          </View>
-        </View>
+  const header = (
+    <View style={{ gap: 14, paddingBottom: 12 }}>
+      <View
+        style={{
+          flexDirection: isRTL ? "row-reverse" : "row",
+          justifyContent: "space-between",
+          alignItems: "center",
+        }}
+      >
+        <Text style={[styles.title, { color: colors.foreground }]}>
+          {t("medicines")}
+        </Text>
+        <Button
+          label={t("addMedicine")}
+          icon="plus"
+          onPress={() => router.push("/medicine/new")}
+          style={{ paddingVertical: 10, paddingHorizontal: 14, minHeight: 0 }}
+        />
       </View>
 
+      <SectionHero
+        title={t("stock")}
+        subtitle={`${filtered.length} ${
+          filtered.length > 1 ? t("items") : t("item")
+        }`}
+        icon="package"
+        source={require("@/assets/images/themes/medicines.png")}
+        height={140}
+      />
+
+      <View
+        style={[
+          styles.search,
+          {
+            backgroundColor: colors.card,
+            borderColor: colors.border,
+            borderRadius: colors.radius,
+          },
+        ]}
+      >
+        <Feather name="search" size={18} color={colors.mutedForeground} />
+        <TextInput
+          value={query}
+          onChangeText={setQuery}
+          placeholder={t("search")}
+          placeholderTextColor={colors.mutedForeground}
+          style={{
+            flex: 1,
+            color: colors.foreground,
+            fontFamily: "Inter_400Regular",
+            fontSize: 15,
+            padding: 0,
+          }}
+        />
+        {query ? (
+          <Pressable onPress={() => setQuery("")}>
+            <Feather name="x" size={18} color={colors.mutedForeground} />
+          </Pressable>
+        ) : null}
+      </View>
+
+      <View style={{ flexDirection: "row", gap: 8 }}>
+        <Chip
+          active={filter === "all"}
+          label={t("all")}
+          onPress={() => setFilter("all")}
+        />
+        <Chip
+          active={filter === "low"}
+          label={t("lowStock")}
+          onPress={() => setFilter("low")}
+        />
+        <Chip
+          active={filter === "expired"}
+          label={t("expired")}
+          onPress={() => setFilter("expired")}
+        />
+      </View>
+
+      <View style={{ flexDirection: "row", gap: 8 }}>
+        <SortChip
+          active={sort === "name"}
+          label={t("nameAsc")}
+          onPress={() => setSort("name")}
+        />
+        <SortChip
+          active={sort === "qty"}
+          label={t("quantityAsc")}
+          onPress={() => setSort("qty")}
+        />
+        <SortChip
+          active={sort === "exp"}
+          label={t("expiryAsc")}
+          onPress={() => setSort("exp")}
+        />
+      </View>
+    </View>
+  );
+
+  return (
+    <View style={[styles.root, { backgroundColor: colors.background }]}>
       <FlatList
         data={filtered}
         keyExtractor={(m) => m.id}
+        ListHeaderComponent={header}
         contentContainerStyle={{
           paddingHorizontal: 20,
-          paddingTop: 8,
+          paddingTop: insets.top + 16,
           paddingBottom: insets.bottom + 100,
           gap: 10,
         }}

@@ -1,7 +1,14 @@
 import { Feather } from "@expo/vector-icons";
+import { LinearGradient } from "expo-linear-gradient";
 import { Link, useRouter } from "expo-router";
 import React, { useState } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import {
+  ImageBackground,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
 import { KeyboardAwareScrollViewCompat } from "@/components/KeyboardAwareScrollViewCompat";
 
 import Logo from "@/components/Logo";
@@ -44,14 +51,27 @@ export default function LoginScreen() {
         bottomOffset={24}
         keyboardShouldPersistTaps="handled"
       >
-        <View style={styles.header}>
-          <Logo size={88} />
-          <Text style={[styles.title, { color: colors.foreground }]}>
-            {t("welcome")}
-          </Text>
-          <Text style={[styles.subtitle, { color: colors.mutedForeground }]}>
-            {t("tagline")}
-          </Text>
+        <View style={styles.heroWrap}>
+          <ImageBackground
+            source={require("@/assets/images/themes/pharmacist.png")}
+            style={styles.hero}
+            resizeMode="cover"
+          >
+            <LinearGradient
+              colors={[
+                "rgba(17,115,118,0.55)",
+                "rgba(8,40,42,0.92)",
+              ]}
+              style={StyleSheet.absoluteFill}
+            />
+            <View style={styles.heroContent}>
+              <View style={styles.logoBubble}>
+                <Logo size={56} />
+              </View>
+              <Text style={styles.heroTitle}>{t("welcome")}</Text>
+              <Text style={styles.heroSubtitle}>{t("tagline")}</Text>
+            </View>
+          </ImageBackground>
         </View>
 
         <View style={styles.form}>
@@ -137,20 +157,45 @@ export default function LoginScreen() {
 const styles = StyleSheet.create({
   root: { flex: 1 },
   scroll: {
-    paddingHorizontal: 24,
-    paddingTop: 64,
     paddingBottom: 48,
-    gap: 32,
+    gap: 24,
   },
-  header: { alignItems: "center", gap: 8 },
-  title: {
+  heroWrap: {
+    overflow: "hidden",
+    borderBottomLeftRadius: 28,
+    borderBottomRightRadius: 28,
+  },
+  hero: {
+    height: 280,
+    justifyContent: "flex-end",
+  },
+  heroContent: {
+    padding: 24,
+    paddingBottom: 28,
+    gap: 6,
+  },
+  logoBubble: {
+    width: 84,
+    height: 84,
+    borderRadius: 24,
+    backgroundColor: "rgba(255,255,255,0.95)",
+    alignItems: "center",
+    justifyContent: "center",
+    alignSelf: "flex-start",
+  },
+  heroTitle: {
+    color: "#fff",
     fontFamily: "Inter_700Bold",
-    fontSize: 26,
-    marginTop: 8,
+    fontSize: 28,
     letterSpacing: -0.5,
+    marginTop: 12,
   },
-  subtitle: { fontFamily: "Inter_400Regular", fontSize: 14 },
-  form: { gap: 16 },
+  heroSubtitle: {
+    color: "rgba(255,255,255,0.92)",
+    fontFamily: "Inter_400Regular",
+    fontSize: 14,
+  },
+  form: { gap: 16, paddingHorizontal: 24 },
   footer: {
     flexDirection: "row",
     justifyContent: "center",

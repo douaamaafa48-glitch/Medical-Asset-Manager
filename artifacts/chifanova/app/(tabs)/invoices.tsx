@@ -10,6 +10,7 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import SectionHero from "@/components/SectionHero";
 import { Card, EmptyState } from "@/components/UI";
 import { useData, type Invoice } from "@/contexts/DataContext";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -35,7 +36,7 @@ export default function InvoicesScreen() {
 
   return (
     <View style={[styles.root, { backgroundColor: colors.background }]}>
-      <View style={{ paddingTop: insets.top + 12, paddingHorizontal: 20 }}>
+      <View style={{ paddingTop: insets.top + 12, paddingHorizontal: 20, gap: 14 }}>
         <View
           style={{
             flexDirection: isRTL ? "row-reverse" : "row",
@@ -48,7 +49,17 @@ export default function InvoicesScreen() {
           </Text>
         </View>
 
-        <View style={{ flexDirection: "row", gap: 8, marginTop: 16 }}>
+        <SectionHero
+          title={t("invoices")}
+          subtitle={`${list.length} ${
+            list.length > 1 ? t("items") : t("item")
+          }`}
+          icon="file-text"
+          source={require("@/assets/images/themes/invoices.png")}
+          height={140}
+        />
+
+        <View style={{ flexDirection: "row", gap: 8 }}>
           <TabChip
             label={t("all")}
             active={tab === "all"}

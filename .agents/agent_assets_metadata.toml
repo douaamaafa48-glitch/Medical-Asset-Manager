@@ -1,0 +1,49 @@
+uploads = []
+
+[[generated]]
+id = "sO0UqkUHI7k3WzNyXajxN"
+uri = "file://artifacts/chifanova/assets/images/themes/pharmacy.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "ZHh4hsKk_uM2tVBpdG8jU"
+uri = "file://artifacts/chifanova/assets/images/themes/medicines.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "ysT6tFF5bk0Aix1o_H5uS"
+uri = "file://artifacts/chifanova/assets/images/themes/invoices.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "vej5vXzRTvPifHHN1wLQb"
+uri = "file://artifacts/chifanova/assets/images/themes/pharmacist.png"
+type = "image"
+title = "generated_image"
+
+[[outputs]]
+id = "7J-khYVrLglDRpI2auvcB"
+uri = "file://attached_assets/stock_images/medicines_theme.jpg"
+type = "image"
+title = "colorful pills capsules medicine on white background, top view, medical pharmacy"
+
+[[outputs]]
+id = "fl5ozCdwGkO_OydpqJbKO"
+uri = "file://attached_assets/stock_images/invoices_theme.jpg"
+type = "image"
+title = "invoice receipt paper documents on clean desk pharmacy financial"
+
+[[outputs]]
+id = "mKbnoNHQYe0tngkvbhKH0"
+uri = "file://attached_assets/stock_images/login_pharmacist.jpg"
+type = "image"
+title = "friendly pharmacist in white coat smiling holding medicine in pharmacy"
+
+[[outputs]]
+id = "4I8QR_bTa47qksld2fDbW"
+uri = "file://attached_assets/stock_images/pharmacy_hero.jpg"
+type = "image"
+title = "modern pharmacy drugstore interior shelves"

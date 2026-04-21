@@ -11,6 +11,7 @@ import {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import Logo from "@/components/Logo";
+import SectionHero from "@/components/SectionHero";
 import { Badge, Card, EmptyState, StatCard } from "@/components/UI";
 import { useAuth } from "@/contexts/AuthContext";
 import { useData, daysUntil } from "@/contexts/DataContext";
@@ -120,6 +121,15 @@ export default function DashboardScreen() {
           </View>
           <Logo size={48} />
         </View>
+
+        {/* Hero banner */}
+        <SectionHero
+          title={t("overview")}
+          subtitle={user?.pharmacyName ?? ""}
+          icon="activity"
+          source={require("@/assets/images/themes/pharmacy.png")}
+          height={170}
+        />
 
         {/* Stats grid */}
         <View style={styles.statRow}>
